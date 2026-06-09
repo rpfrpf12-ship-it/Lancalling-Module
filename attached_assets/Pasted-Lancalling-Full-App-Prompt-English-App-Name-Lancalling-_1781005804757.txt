@@ -1,0 +1,101 @@
+Lancalling – Full App Prompt (English)
+📱 App Name
+Lancalling
+
+🧠 Core Idea
+A voice calling application that works without internet by utilizing local Wi-Fi networks (Wi-Fi Direct / LAN). It enables two or more devices on the same Wi-Fi network to discover each other and initiate peer‑to‑peer encrypted voice calls – no external servers, no mobile data, no phone number required.
+
+👥 Target Audience
+Teams in remote offices, basements, or factories with no internet access.
+
+Families at home during an internet outage.
+
+Schools, camps, and event organizers without reliable internet.
+
+Emergency communication in disaster zones or rural areas.
+
+✨ Key Features (MVP)
+Automatic device discovery over the same Wi-Fi network (no internet needed).
+
+Peer-to-peer voice calls with low latency and HD audio quality.
+
+End-to-end encryption – no data leaves the local network.
+
+Simple UI showing only available devices nearby.
+
+Call controls: accept, reject, end call, mute, speaker mode.
+
+Offline operation – works even when airplane mode is on (with Wi-Fi enabled).
+
+No account, no login, no cloud.
+
+🛠️ Technical Requirements (for Replit implementation)
+Platform: Android / iOS (cross‑platform preferred – Flutter or React Native).
+
+Networking: Wi-Fi Direct (Android) / Multipeer Connectivity (iOS) or raw UDP sockets over LAN.
+
+Audio codec: Opus for high quality at low bitrate.
+
+Real‑time communication: WebRTC in offline mode (no STUN/TURN servers) or custom RTP over UDP.
+
+Permissions needed:
+
+Nearby devices / Wi-Fi Direct (Android)
+
+Microphone
+
+Local network access (iOS)
+
+Location (required for Wi-Fi scanning on some Android versions)
+
+📖 User Scenario
+User opens Lancalling on two devices connected to the same Wi-Fi network (no internet required).
+
+Both devices automatically appear in each other’s contact list.
+
+User taps on the other device’s name → an incoming call notification appears on the second device.
+
+Second user accepts → live HD audio call begins.
+
+Either user ends the call → connection closes.
+
+🔥 Why is Lancalling unique?
+Works 100% offline – no internet subscription, no server infrastructure.
+
+Preserves privacy – no metadata leaves your premises.
+
+Ideal for emergency, bunkers, planes (in-flight Wi-Fi without internet), remote camps, or internet blackouts.
+
+Faster and more reliable than any cloud‑based VoIP in local environments.
+
+⚠️ Known Challenges & Proposed Solutions
+Challenge	Solution
+Android Wi-Fi Direct requires location permission	Request permission with clear explanation (only for device discovery, not location tracking).
+Devices on different subnets (rare for home/office Wi-Fi)	Use UDP broadcast or mDNS (Bonjour) for discovery.
+Audio echo or feedback	Implement acoustic echo cancellation (AEC) – WebRTC’s AEC module.
+Battery drain	Use keep‑alive only when app is foreground; lower discovery frequency.
+🧪 Tech Stack Suggestions (for Replit)
+Frontend: Flutter (Dart) or React Native (JavaScript/TypeScript)
+
+Backend (minimal): None – all peer‑to‑peer. Replit can host documentation / build scripts.
+
+Libraries:
+
+Flutter: wifi_direct, flutter_webrtc, audioplayers, permission_handler
+
+React Native: react-native-wifi-reborn, react-native-webrtc, react-native-audio
+
+📊 Success Metrics for MVP
+Call setup time under 2 seconds.
+
+Audio latency below 100 ms (local network).
+
+No internet dependency – verified by disabling mobile data and Wi‑Fi internet access.
+
+Works on at least 95% of Android 8+ and iOS 14+ devices.
+
+📝 Short Tagline (for listing on Replit)
+Lancalling – Make HD voice calls over local Wi‑Fi. Zero internet, zero servers, zero tracking.
+
+You can copy and paste this entire prompt directly into your Replit README, project description, or as a task specification for collaborators. Good luck with Lancalling! 🚀
+
